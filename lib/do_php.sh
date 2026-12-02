@@ -76,7 +76,7 @@ do_php ()
             # Is the requested major.minor version actually installed for that
             # formula? (Plain `php` may be installed but at an older version.)
             local INSTALLED_VERSIONS
-            INSTALLED_VERSIONS="$(brew ls --versions "$PHP_PACKAGE" 2>/dev/null)"
+            INSTALLED_VERSIONS="$(brew ls --versions "$PHP_PACKAGE" 2>/dev/null || true)"
             if echo "$INSTALLED_VERSIONS" | grep -qE "(^| )$php_version\."; then
                 echo -e "${C_2}php$php_version already installed.${C_0}"
             elif [ -n "$INSTALLED_VERSIONS" ]; then

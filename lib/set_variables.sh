@@ -42,7 +42,7 @@ set_variables ()
     fi
 
     DEPRECATED_PHP_VERSIONS=("5.6" "7.0" "7.1" "7.2" "7.3" "7.4" "8.0" "8.1" "8.2")
-    SHIVAMMATHUR_TAP_PHP_VERSIONS=("8.5")
+    SHIVAMMATHUR_TAP_PHP_VERSIONS=()
 
     PHP_EXAMPLE_VERSION="7.4"
     if [ $NUM_PHP_VERSIONS -gt 0 ]; then
