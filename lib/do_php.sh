@@ -30,28 +30,33 @@ do_php ()
     # Install PHP versions.
     for php_version in ${PHP_VERSIONS[*]}; do
 
-        # Check if PHP version is deprectated in Homebrew.
+        # Check if PHP version is deprectated in Homebrew, or is not yet
+        # available from Homebrew core and must come from shivammathur/php.
         local IS_DEPRECATED_PHP=false
         if printf "%s\n" "${DEPRECATED_PHP_VERSIONS[@]}" | grep -Fxq "$php_version"; then
             IS_DEPRECATED_PHP=true
         fi
+        local USES_SHIVAMMATHUR_TAP=$IS_DEPRECATED_PHP
+        if printf "%s\n" "${SHIVAMMATHUR_TAP_PHP_VERSIONS[@]}" | grep -Fxq "$php_version"; then
+            USES_SHIVAMMATHUR_TAP=true
+        fi
 
-        # Enable deprecated Homebrew PHP packages, using packages from shivammathur/php.
-        if [[ $IS_DEPRECATED_PHP == true && $SHOULD_ENABLE_DEPRECATED_PHP == true ]]; then
+        # Enable Homebrew PHP packages from shivammathur/php, when needed.
+        if [[ $USES_SHIVAMMATHUR_TAP == true && $SHOULD_ENABLE_DEPRECATED_PHP == true ]]; then
             if ! $HAS_BREW; then
-                echo -e "${C_1}Would enable deprecated Homebrew PHP packages if Homebrew was actually installed.${C_0}"
+                echo -e "${C_1}Would enable Homebrew PHP packages from shivammathur/php if Homebrew was actually installed.${C_0}"
             else
-                echo -e "${C_1}Enable deprecated Homebrew PHP packages ...${C_0}"
+                echo -e "${C_1}Enable Homebrew PHP packages from shivammathur/php ...${C_0}"
                 if ! $DRY_RUN; then
                     SHOULD_ENABLE_DEPRECATED_PHP=false
                     brew tap shivammathur/php
                 fi
-                echo -e "${C_1}Deprecated Homebrew PHP packages enabled.${C_0}"
+                echo -e "${C_1}Homebrew PHP packages from shivammathur/php enabled.${C_0}"
             fi
         fi
 
         local PHP_PACKAGE="php@$php_version"
-        if $IS_DEPRECATED_PHP; then
+        if $USES_SHIVAMMATHUR_TAP; then
             PHP_PACKAGE="shivammathur/php/php@$php_version"
         fi
 

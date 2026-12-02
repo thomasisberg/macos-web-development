@@ -30,7 +30,7 @@ Because you want to manage your own stack of independent software, which you are
 ## Features
 
 - **Browse** `http://{any}.test` to visit `~/{user}/WebServer/sites/{any}/public` (fully customizable path).
-- **Switch** between PHP versions 5.6 to 8.4 using command `sphp {version}`, for example `sphp 8.4`.
+- **Switch** between PHP versions 5.6 to 8.6 using command `sphp {version}`, for example `sphp 8.4`.
 - **Distribute** Apache vhosts configuraton and PHP ini from template files in repository. Simply adjust them to your needs before installation... or not. 🙃
 - **Opt out** of software you don't want. For example `--no-mysql`.
 - **Dry run** – check which software is already installed etc. This is the default behaviour, use `--no-dry-run` to actually install stuff.
@@ -188,6 +188,7 @@ Option                                    | D
 `--no-php-8-3`        | Skip PHP 8.3
 `--no-php-8-4`        | Skip PHP 8.4
 `--no-php-8-5`        | Skip PHP 8.5
+`--no-php-8-6`        | Skip PHP 8.6
 `--no-php-enable`     | Don't automatically enable the latest version of PHP in currently executing installation.
 `--no-xcode-select`   | Skip Xcode command line developer tools.
 `--only-apache`       | Only install Apache.
@@ -206,6 +207,7 @@ Option                                    | D
 `--only-php-8-3`      | Only install PHP 8.3. Combine with `--only-php` if desired.
 `--only-php-8-4`      | Only install PHP 8.4. Combine with `--only-php` if desired.
 `--only-php-8-5`      | Only install PHP 8.5. Combine with `--only-php` if desired.
+`--only-php-8-6`      | Only install PHP 8.6. Combine with `--only-php` if desired.
 `--only-xcode-select` | Only install Xcode command line tools.
 `--p-common`          | Common preset. Sets options `--only-php-8-1 --no-xcode-select`
 `--p-minimal`         | Minimal preset. Sets options `--no-mysql --only-php-8-1 --no-xcode-select`
